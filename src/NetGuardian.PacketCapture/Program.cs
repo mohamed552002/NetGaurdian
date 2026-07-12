@@ -1,22 +1,41 @@
 ﻿using System.ComponentModel.Design;
-
+using SharpPcap;
 public static class Program
 {
     public static void Main(string[] args)
     {
-        IDeviceDiscoveryService deviceDiscoveryService = new DeviceDiscoveryService();
-        var adapters = deviceDiscoveryService.GetAdapters().ToList();
-        if (!adapters.Any())
-        {
-            Console.WriteLine("No network adapters found.");
-            return;
-        }
-        Console.WriteLine("Available Network Adapters:");
-        foreach (var adapter in adapters)
-        {
-            Console.WriteLine($"Name: {adapter.Name}, Description: {adapter.Description}");
-        }
-        
+            var devices = CaptureDeviceList.Instance;
+
+            if (devices.Count == 0)
+            {
+                Console.WriteLine("No capture devices found.");
+                return;
+            }
+
+            var device = devices[0];
+
+            Console.WriteLine($"Using: {device.Description}");
+
+            device.Open();
+
+            device.OnPacketArrival += (sender, e) =>
+            {
+                Console.WriteLine("=================================");
+                Console.WriteLine($"Time: {e.Header.Timeval.Date}");
+                Console.WriteLine($"Length: {e.Data.Length} bytes");
+            };
+
+            Console.WriteLine("Starting capture...");
+            device.StartCapture();
+
+            Console.WriteLine("Press ENTER to stop...");
+            Console.ReadLine();
+
+            device.StopCapture();
+            device.Close();
+
+            Console.WriteLine("Capture stopped.");
+                    
         
     }
 }
