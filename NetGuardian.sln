@@ -7,6 +7,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{C137EB1C-368
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NetGuardian.PacketCapture", "src\NetGuardian.PacketCapture\NetGuardian.PacketCapture.csproj", "{54A54934-007D-4A5A-8E94-44FE8A3F0665}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{67582183-FE10-4814-95DE-86A77BB0B85D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NetGuardian.PacketCapture.Tests", "tests\NetGuardian.PacketCapture.Tests\NetGuardian.PacketCapture.Tests.csproj", "{48C84BD8-AFAD-4DA3-A48E-9BF8D9E4DD75}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -20,8 +24,13 @@ Global
 		{54A54934-007D-4A5A-8E94-44FE8A3F0665}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{54A54934-007D-4A5A-8E94-44FE8A3F0665}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{54A54934-007D-4A5A-8E94-44FE8A3F0665}.Release|Any CPU.Build.0 = Release|Any CPU
+		{48C84BD8-AFAD-4DA3-A48E-9BF8D9E4DD75}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{48C84BD8-AFAD-4DA3-A48E-9BF8D9E4DD75}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{48C84BD8-AFAD-4DA3-A48E-9BF8D9E4DD75}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{48C84BD8-AFAD-4DA3-A48E-9BF8D9E4DD75}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{54A54934-007D-4A5A-8E94-44FE8A3F0665} = {C137EB1C-368A-4140-85B3-173EC53ED466}
+		{48C84BD8-AFAD-4DA3-A48E-9BF8D9E4DD75} = {67582183-FE10-4814-95DE-86A77BB0B85D}
 	EndGlobalSection
 EndGlobal
